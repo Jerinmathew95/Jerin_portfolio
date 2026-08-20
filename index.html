@@ -652,6 +652,18 @@
     transition:transform .3s ease;
   }
   .proj-card:hover{ transform:translateY(-6px); }
+  .proj-card{ cursor:pointer; }
+  .proj-card.playing{ cursor:default; padding:0; }
+  .proj-video-frame{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    border:0;
+    z-index:2;
+  }
+  .proj-card.playing .proj-play,
+  .proj-card.playing .proj-tc,
+  .proj-card.playing h3,
+  .proj-card.playing p{ display:none; }
   .proj-card.c1{ background:
       radial-gradient(120% 90% at 10% 100%, rgba(255,77,109,.5), transparent 60%),
       radial-gradient(120% 90% at 100% 0%, rgba(255,184,77,.35), transparent 55%),
@@ -1019,7 +1031,7 @@
       <h2 class="sec-title">Key <span>Projects</span></h2>
     </div>
     <div class="proj-grid">
-      <div class="proj-card c1 reveal-item" style="transition-delay:0ms;">
+      <div class="proj-card c1 reveal-item" id="proj-c1" style="transition-delay:0ms;" onclick="playProjVideo('proj-c1','https://drive.google.com/file/d/1_wGPG17oBYA4uKqhfXp6mWKTfPCcdz1F/preview')">
         <div class="proj-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         <span class="proj-tc">CLIP 01 · EVENT / INVITATION</span>
         <h3>Invitation &amp; Event Videos</h3>
@@ -1236,6 +1248,20 @@
   });
 </script>
 
+<script>
+  // ---------- project card video playback ----------
+  function playProjVideo(cardId, embedUrl){
+    const card = document.getElementById(cardId);
+    if(!card || card.classList.contains('playing')) return;
+    card.classList.add('playing');
+    const iframe = document.createElement('iframe');
+    iframe.className = 'proj-video-frame';
+    iframe.src = embedUrl;
+    iframe.setAttribute('allow', 'autoplay');
+    iframe.setAttribute('allowfullscreen', '');
+    card.appendChild(iframe);
+  }
+</script>
 <script>
   // ---------- interactive background: connected clip/play nodes ----------
   (function(){
